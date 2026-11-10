@@ -481,6 +481,7 @@ function Dashboard() {
         </div>
 
         <div className="px-6 mt-6">
+          <div className="va-display text-[18px] mb-3">Overview</div>
           <button
             onClick={() => setDashboardPage(1)}
             className="va-balance-card w-full rounded-xl px-5 py-6 text-left transition-transform active:scale-[0.99]"
@@ -552,7 +553,7 @@ function Dashboard() {
           >
             <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4">
               <div className="min-w-0">
-                <div className="va-display text-[20px]">Spending</div>
+                <div className="va-display text-[20px]">Total Spending</div>
                 <div className="va-num mt-1 text-[31px] transition-opacity">{currency(selectedSpend)}</div>
               </div>
               <ChevronRight size={17} className="mb-2 text-purple-200/45 shrink-0" />
