@@ -457,8 +457,15 @@ function Dashboard() {
             }
           }}
           onKeyDown={(event) => {
-            if (event.key === "ArrowLeft") setDashboardPage(0);
-            if (event.key === "ArrowRight") setDashboardPage(1);
+            if (event.target !== event.currentTarget) return;
+            if (event.key === "ArrowLeft") {
+              event.preventDefault();
+              setDashboardPage(0);
+            }
+            if (event.key === "ArrowRight") {
+              event.preventDefault();
+              setDashboardPage(1);
+            }
           }}
           tabIndex={0}
           aria-label="Dashboard pages. Swipe left or right to change pages."
