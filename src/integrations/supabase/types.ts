@@ -16,7 +16,7 @@ export type Database = {
     Tables: {
       aa_consents: {
         Row: {
-          accounts: Json
+          accounts: NonNullable<Json>
           created_at: string
           id: string
           last_error: string | null
@@ -28,8 +28,9 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          accounts?: Json
+          accounts?: NonNullable<Json>
           created_at?: string
           id?: string
           last_error?: string | null
@@ -42,7 +43,7 @@ export type Database = {
           user_id: string
         }
         Update: {
-          accounts?: Json
+          accounts?: NonNullable<Json>
           created_at?: string
           id?: string
           last_error?: string | null
@@ -65,6 +66,7 @@ export type Database = {
           tax_rate: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -94,6 +96,7 @@ export type Database = {
           occurred_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           category?: string | null
@@ -136,6 +139,7 @@ export type Database = {
           upi_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           account_ref?: string | null
           amount: number
