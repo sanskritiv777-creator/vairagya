@@ -158,10 +158,12 @@ html.light {
   }
 
   html {
+    min-height: 100%;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
+    min-height: 100dvh;
     background-color: var(--color-background);
     color: var(--color-foreground);
     overflow-x: hidden;

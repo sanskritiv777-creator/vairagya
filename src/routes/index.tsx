@@ -56,7 +56,7 @@ function IntroGate() {
 
   if (gate === "checking") {
     return (
-      <div className="grid min-h-screen place-items-center bg-background">
+      <div className="grid min-h-dvh place-items-center bg-background">
         <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
       </div>
     );
@@ -65,7 +65,8 @@ function IntroGate() {
   return (
     <VairagyaIntro
       theme={introTheme}
-      showToggle={false}
+      showToggle
+      onThemeChange={setIntroTheme}
       onGetStarted={() => {
         localStorage.setItem(ONBOARDED_KEY, "1");
         navigate({ to: "/auth", replace: true });

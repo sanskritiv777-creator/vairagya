@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 /**
  * VairagyaIntro — three full-screen onboarding slides with all their motion:
@@ -8,18 +9,18 @@ import { useEffect, useRef, useState } from "react";
  *
  * Self-contained: no Tailwind, no extra packages.
  * Usage:  <VairagyaIntro onGetStarted={() => navigate("/signup")} />
- * Props: theme = "dark" (default) | "light"; showToggle = true shows a small DARK / LIGHT switch.
- * Swipe up / down to move between slides (snaps), dots on the right.
+ * Props: theme = "dark" (default) | "light"; showToggle = true shows the saved DARK / LIGHT switch.
+ * Swipe left / right to move between slides (snaps), horizontal dots below.
  * Only slides that are on screen are animated, so it stays light on battery.
  */
 
 const CSS = `
-.vi-wrap{position:relative;width:100%;height:100dvh;max-width:calc(100dvh * 9 / 19.5);margin:0 auto;background:#101114;overflow:hidden;container-type:inline-size;user-select:none;-webkit-user-select:none}
-.vi-scroll{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.vi-wrap{position:relative;width:100%;height:100vh;height:100dvh;min-height:100svh;margin:0 auto;background:#101114;overflow:hidden;container-type:inline-size;user-select:none;-webkit-user-select:none}
+.vi-scroll{display:flex;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;overscroll-behavior-y:none;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x;scroll-behavior:smooth}
 .vi-scroll::-webkit-scrollbar{display:none}
-.vi-snap{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always}
+.vi-snap{position:relative;flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always}
 .vi-slide{position:absolute;inset:0;overflow:hidden;background:#101114}
-.vi-st{position:absolute;inset:0;touch-action:pan-y}
+.vi-st{position:absolute;inset:0;touch-action:pan-x}
 .vi-cv{position:absolute;inset:0;width:100%;height:100%;display:block;transform:scale(1.08);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .vi-on .vi-cv{transform:none}
 .vi-h1{position:absolute;top:11%;left:0;right:0;margin:0;text-align:center;font-family:'DM Serif Display',Georgia,serif;font-weight:400;color:#F0E8DC;font-size:60px;font-size:clamp(40px,17cqw,84px);line-height:.95;letter-spacing:-.035em;pointer-events:none;text-shadow:0 2px 30px rgba(16,17,20,.3);opacity:0;transform:translateY(22px);transition:opacity .9s .15s ease,transform .9s .15s cubic-bezier(.2,.7,.2,1)}
@@ -31,17 +32,15 @@ const CSS = `
 .vi-cta{position:absolute;left:50%;bottom:calc(66px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);font:700 13px Manrope,sans-serif;letter-spacing:.26em;color:#F0E8DC;background:rgba(16,17,20,.7);border:1px solid rgba(240,232,220,.5);padding:18px 30px;cursor:pointer;border-radius:0;white-space:nowrap;opacity:0;transition:opacity .9s .7s ease,transform .9s .7s cubic-bezier(.2,.7,.2,1),border-color .2s,color .2s}
 .vi-on .vi-cta{opacity:1;transform:translate(-50%,0)}
 .vi-cta:active{border-color:#8B7BB8;color:#8B7BB8}
-.vi-dots{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:4}
+.vi-dots{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;flex-direction:row;gap:10px;z-index:4}
 .vi-dot{width:6px;height:6px;padding:0;border:0;border-radius:3px;background:#F0E8DC;opacity:.35;cursor:pointer;transition:height .4s,opacity .4s}
-.vi-dot.vi-d-on{height:20px;opacity:1}
-.vi-tg{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:5}
-.vi-tg button{font:700 11px Manrope,sans-serif;padding:7px 14px;border:1px solid #F0E8DC;border-radius:3px;cursor:pointer;letter-spacing:.1em}
-.vi-cue{position:absolute;left:0;right:0;bottom:calc(50px + env(safe-area-inset-bottom,0px));text-align:center;font:700 10px Manrope,sans-serif;letter-spacing:.22em;color:#F0E8DC;pointer-events:none;z-index:3;animation:vi-bob 1.9s ease-in-out infinite}
+.vi-dot.vi-d-on{width:20px;opacity:1}
+.vi-tg{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:14px;z-index:5}
+.vi-cue{position:absolute;left:0;right:0;bottom:calc(50px + env(safe-area-inset-bottom,0px));text-align:center;font:700 10px Manrope,sans-serif;letter-spacing:.18em;color:#F0E8DC;pointer-events:none;z-index:3;animation:vi-bob 1.9s ease-in-out infinite}
 .vi-wrap.vi-light .vi-h1,.vi-wrap.vi-light .vi-hint,.vi-wrap.vi-light .vi-lab,.vi-wrap.vi-light .vi-cue{color:#1B1826;text-shadow:none}
 .vi-wrap.vi-light .vi-cta{color:#1B1826;background:rgba(255,255,255,.68);border-color:rgba(27,24,38,.32)}
 .vi-wrap.vi-light .vi-cta:active{border-color:#6E5FA8;color:#6E5FA8}
 .vi-wrap.vi-light .vi-dot{background:#1B1826}
-.vi-wrap.vi-light .vi-tg button{border-color:#6E5FA8}
 @keyframes vi-bob{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:.8;transform:translateY(-5px)}}
 @media (prefers-reduced-motion:reduce){.vi-cv{transform:none;transition:none}.vi-h1,.vi-hint,.vi-cta{opacity:1;transform:none;transition:none}.vi-cta{transform:translate(-50%,0)}.vi-cue{animation:none}}
 `;
@@ -483,12 +482,14 @@ export default function VairagyaIntro({
   className,
   theme = "dark",
   showToggle = true,
+  onThemeChange,
 }: {
   onGetStarted?: () => void;
   ctaLabel?: string;
   className?: string;
   theme?: Mode;
   showToggle?: boolean;
+  onThemeChange?: (theme: Mode) => void;
 }) {
   const scRef = useRef<HTMLDivElement>(null);
   const secs = useRef<(HTMLDivElement | null)[]>([]);
@@ -528,7 +529,7 @@ export default function VairagyaIntro({
 
   const go = (i: number) => {
     const sc = scRef.current;
-    if (sc) sc.scrollTo({ top: i * sc.clientHeight, behavior: "smooth" });
+    if (sc) sc.scrollTo({ left: i * sc.clientWidth, top: 0, behavior: "smooth" });
   };
 
   return (
@@ -547,22 +548,13 @@ export default function VairagyaIntro({
       </div>
       <div className="vi-dots" role="tablist" aria-label="Intro slides">
         {[0, 1, 2].map((i) => (
-          <button key={i} type="button" aria-label={"Slide " + (i + 1)} className={"vi-dot" + (active === i ? " vi-d-on" : "")} onClick={() => go(i)} />
+          <button key={i} type="button" role="tab" aria-selected={active === i} aria-label={"Slide " + (i + 1)} className={"vi-dot" + (active === i ? " vi-d-on" : "")} onClick={() => go(i)} />
         ))}
       </div>
-      {active < 2 && <div className="vi-cue">SWIPE UP ↑</div>}
+      {active < 2 && <div className="vi-cue" aria-hidden="true">← SWIPE LEFT OR RIGHT →</div>}
       {showToggle && (
         <div className="vi-tg">
-          {(["dark", "light"] as const).map((m) => (
-            <button
-              key={m}
-              type="button"
-              onClick={() => setMode(m)}
-              style={{ background: mode === m ? (mode === "dark" ? "#F0E8DC" : "#6E5FA8") : "rgba(16,17,20,.08)", color: mode === m ? (mode === "dark" ? "#101114" : "#FFFFFF") : (mode === "dark" ? "#F0E8DC" : "#1B1826"), opacity: mode === m ? 1 : 0.85 }}
-            >
-              {m.toUpperCase()}
-            </button>
-          ))}
+          <ThemeToggle onThemeChange={onThemeChange} />
         </div>
       )}
     </div>

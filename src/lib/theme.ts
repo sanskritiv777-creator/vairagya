@@ -33,6 +33,9 @@ export function setThemePref(pref: ThemePref): void {
     /* storage unavailable — theme still applies for this session */
   }
   applyTheme(pref);
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new Event("vairagya:theme-change"));
+  }
 }
 
 export function watchSystemTheme(onChange: () => void): () => void {

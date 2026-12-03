@@ -82,7 +82,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { title: "VAIRAGYA" },
       { name: "description", content: "VAIRAGYA is a modern personal finance app designed to help you track spending, manage income, monitor financial health, and make smarter money decisions." },
       { property: "og:title", content: "VAIRAGYA" },

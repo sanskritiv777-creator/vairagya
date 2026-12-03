@@ -7,6 +7,7 @@ import { lovable } from "@/integrations/lovable";
 import { ONBOARDED_KEY } from "../index";
 import { Loader2, Mail, Lock, User as UserIcon, ArrowRight } from "lucide-react";
 import { VairagyaLogo } from "@/components/vairagya-logo";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export const Route = createFileRoute("/auth/")({
   ssr: false,
@@ -101,8 +102,11 @@ function AuthPage() {
 
 
   return (
-    <div className="flex min-h-[100dvh] items-center justify-center bg-background px-6 py-[calc(2rem+env(safe-area-inset-top))] text-foreground">
+    <div className="flex min-h-[100dvh] items-center justify-center overflow-y-auto bg-background px-6 pt-[calc(1.5rem+env(safe-area-inset-top))] pb-[calc(2rem+env(safe-area-inset-bottom))] text-foreground">
       <div className="w-full max-w-md">
+        <div className="mb-5 flex justify-end">
+          <ThemeToggle />
+        </div>
         <div className="mb-9"><VairagyaLogo /></div>
         <div className="mb-7">
           <h1 className="text-3xl font-semibold">

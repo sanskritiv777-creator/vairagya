@@ -48,6 +48,7 @@ import { fetchInsights } from "@/lib/insights-client";
 import { useAutoImport, isNativeAndroidRuntime } from "@/hooks/use-auto-import";
 import { FinancialStatementsPanel } from "@/components/financial-health";
 import { VairagyaLogo } from "@/components/vairagya-logo";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { getThemePref, setThemePref, type ThemePref } from "@/lib/theme";
 type AutoImport = ReturnType<typeof useAutoImport>;
 
@@ -335,7 +336,7 @@ function Dashboard() {
   }
 
   return (
-    <div className="va-root min-h-screen w-full overflow-x-hidden bg-background text-foreground">
+        className="va-root min-h-[100dvh] w-full overflow-x-hidden bg-background text-foreground"
       <style>{`
         .va-root {
           background: var(--background);
@@ -373,7 +374,7 @@ function Dashboard() {
       `}</style>
 
       <div
-        className="max-w-md mx-auto min-h-screen relative"
+        className="max-w-md mx-auto min-h-[100dvh] relative"
         style={{ paddingBottom: "calc(9.5rem + env(safe-area-inset-bottom))" }}
       >
         <div
@@ -387,7 +388,8 @@ function Dashboard() {
             <Menu size={18} />
           </button>
           <VairagyaLogo />
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5">
+            <ThemeToggle />
             <button
               onClick={() => setTab("ai")}
               className="w-10 h-10 rounded-full va-glass flex items-center justify-center relative active:scale-95 transition"

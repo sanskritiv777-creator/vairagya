@@ -1,4 +1,4 @@
-- [x] Add two swipeable dashboard pages and remove only the Financial Statements menu row.
-- [x] Add persisted Dark / Light / System control to existing Settings.
-- [x] Keep onboarding's existing vertical slides and synchronize its theme.
-- [x] Run type/build checks and browser verification; all requested checks passed.
+- [ ] Convert onboarding to horizontal, single-slide paging and remove vertical swipe guidance.
+- [ ] Add persistent Light/Dark controls to onboarding, sign-in, and dashboard.
+- [ ] Fill the mobile viewport correctly with safe-area spacing and no horizontal strips.
+- [ ] Verify mobile onboarding, theme persistence, sign-in/dashboard rendering, type/build, and Android CI readiness.
