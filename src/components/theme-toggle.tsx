@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { getThemePref, resolveTheme, setThemePref, type ThemePref } from "@/lib/theme";
+import { getThemePref, resolveTheme, setThemePref, type ThemePref, watchSystemTheme } from "@/lib/theme";
 
 type ResolvedTheme = "dark" | "light";
 
@@ -14,12 +14,21 @@ export function ThemeToggle({
   onThemeChange?: (theme: ResolvedTheme) => void;
 }) {
   const [preference, setPreference] = useState<ThemePref>(() => getThemePref());
-  const activeTheme = resolveTheme(preference);
+  const [systemTheme, setSystemTheme] = useState<ResolvedTheme>(() => resolveTheme(getThemePref()));
+  const activeTheme = preference === "system" ? systemTheme : preference;
 
   useEffect(() => {
-    const syncPreference = () => setPreference(getThemePref());
+    const syncPreference = () => {
+      const currentPreference = getThemePref();
+      setPreference(currentPreference);
+      setSystemTheme(resolveTheme(currentPreference));
+    };
     window.addEventListener("vairagya:theme-change", syncPreference);
-    return () => window.removeEventListener("vairagya:theme-change", syncPreference);
+    const stopWatchingSystemTheme = watchSystemTheme(() => setSystemTheme(resolveTheme("system")));
+    return () => {
+      window.removeEventListener("vairagya:theme-change", syncPreference);
+      stopWatchingSystemTheme();
+    };
   }, []);
 
   const chooseTheme = (next: ResolvedTheme) => {

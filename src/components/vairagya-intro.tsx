@@ -15,7 +15,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
  */
 
 const CSS = `
-.vi-wrap{position:relative;width:100%;height:100vh;height:100dvh;min-height:100svh;margin:0 auto;background:#101114;overflow:hidden;container-type:inline-size;user-select:none;-webkit-user-select:none}
+.vi-wrap{position:relative;width:100%;height:100vh;height:100dvh;margin:0 auto;background:#101114;overflow:hidden;container-type:inline-size;user-select:none;-webkit-user-select:none}
 .vi-scroll{display:flex;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;overscroll-behavior-y:none;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x;scroll-behavior:smooth}
 .vi-scroll::-webkit-scrollbar{display:none}
 .vi-snap{position:relative;flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always}
@@ -33,7 +33,7 @@ const CSS = `
 .vi-on .vi-cta{opacity:1;transform:translate(-50%,0)}
 .vi-cta:active{border-color:#8B7BB8;color:#8B7BB8}
 .vi-dots{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;flex-direction:row;gap:10px;z-index:4}
-.vi-dot{width:6px;height:6px;padding:0;border:0;border-radius:3px;background:#F0E8DC;opacity:.35;cursor:pointer;transition:height .4s,opacity .4s}
+.vi-dot{width:6px;height:6px;padding:0;border:0;border-radius:3px;background:#F0E8DC;opacity:.35;cursor:pointer;transition:width .4s,opacity .4s}
 .vi-dot.vi-d-on{width:20px;opacity:1}
 .vi-tg{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:14px;z-index:5}
 .vi-cue{position:absolute;left:0;right:0;bottom:calc(50px + env(safe-area-inset-bottom,0px));text-align:center;font:700 10px Manrope,sans-serif;letter-spacing:.18em;color:#F0E8DC;pointer-events:none;z-index:3;animation:vi-bob 1.9s ease-in-out infinite}

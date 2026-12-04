@@ -336,7 +336,7 @@ function Dashboard() {
   }
 
   return (
-        className="va-root min-h-[100dvh] w-full overflow-x-hidden bg-background text-foreground"
+    <div className="va-root min-h-[100dvh] w-full overflow-x-hidden bg-background text-foreground">
       <style>{`
         .va-root {
           background: var(--background);
