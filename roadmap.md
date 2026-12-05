@@ -1,4 +1,5 @@
-- [ ] Convert onboarding to horizontal, single-slide paging and remove vertical swipe guidance.
-- [ ] Add persistent Light/Dark controls to onboarding, sign-in, and dashboard.
-- [ ] Fill the mobile viewport correctly with safe-area spacing and no horizontal strips.
-- [ ] Verify mobile onboarding, theme persistence, sign-in/dashboard rendering, type/build, and Android CI readiness.
+- [x] Convert onboarding to full-width horizontal, single-slide paging and remove vertical swipe guidance.
+- [x] Add persistent Light/Dark controls to onboarding, sign-in, and dashboard.
+- [x] Use dynamic viewport sizing and safe-area spacing for onboarding, sign-in, and dashboard.
+- [ ] Verify mobile gestures, one-slide visibility, theme persistence, and sign-in/dashboard rendering; blocked because the supervised preview will not start.
+- [ ] Run the Android APK build; blocked because Android SDK/JDK and the generated Android project are unavailable locally, and CI cannot be launched here.

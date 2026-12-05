@@ -103,7 +103,7 @@ function AuthPage() {
 
   return (
     <div className="flex min-h-[100dvh] items-center justify-center overflow-y-auto bg-background px-6 pt-[calc(1.5rem+env(safe-area-inset-top))] pb-[calc(2rem+env(safe-area-inset-bottom))] text-foreground">
-      <div className="w-full max-w-md">
+      <div className="my-auto w-full max-w-md">
         <div className="mb-5 flex justify-end">
           <ThemeToggle />
         </div>

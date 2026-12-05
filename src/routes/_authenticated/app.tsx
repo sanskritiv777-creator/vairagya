@@ -328,7 +328,7 @@ function Dashboard() {
   if (profileQuery.isLoading) {
     return (
       <div
-        className="va-root flex min-h-screen items-center justify-center bg-background text-foreground"
+        className="va-root flex min-h-[100dvh] items-center justify-center bg-background text-foreground"
       >
         <Loader2 className="animate-spin text-muted-foreground" />
       </div>
